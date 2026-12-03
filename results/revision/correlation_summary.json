@@ -1,0 +1,8 @@
+{
+  "n_features": 33,
+  "n_pairs": 1089,
+  "pairs_abs_rho_above_0.9": 6,
+  "pairs_abs_rho_above_0.7": 17,
+  "max_abs_rho": 0.950448559558302,
+  "median_abs_rho": 0.150264333565587
+}

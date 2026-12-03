@@ -1,0 +1,20 @@
+{
+  "logistic": {
+    "C": 10.0
+  },
+  "random_forest": {
+    "n_estimators": 600,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1
+  },
+  "extra_trees": {
+    "n_estimators": 600,
+    "max_features": 0.3
+  },
+  "grad_boost": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 63,
+    "l2_regularization": 1.0
+  },
+  "naive_bayes": {}
+}

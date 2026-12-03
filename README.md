@@ -98,3 +98,26 @@ are the split-integrity audit outputs reported as Table S7.
 This is a benchmark of evaluation methodology. It does not propose a new model,
 and the dataset carries no therapeutic-class or indication annotation, so no
 claim about any disease area is made or supported.
+
+## Revision analysis (component-disjoint benchmark)
+
+The revised manuscript is built entirely from `code/revision_analysis.py`. It runs as named
+stages and writes one result file per analysis into `results/revision/`:
+
+```
+python3 code/prepare_ccgnet.py   --table CC_Table.tab --blocks Mol_Blocks.dir \
+                                 --out results/ccgnet_pairs_smiles.tab
+python3 code/prepare_external.py --out-dir results
+python3 code/revision_analysis.py --table results/ccgnet_pairs_smiles.tab \
+                                  --outdir results/revision
+python3 code/make_revision_tables.py  --results results/revision --outdir results/revision/tables
+python3 code/make_revision_figures.py --results results/revision --outdir results/revision/figures
+```
+
+`code/assemble_manuscript.py` substitutes every number in the manuscript from those result files,
+so no value in the paper is typed by hand.
+
+Evaluation protocols implemented: random over pairs, anchor held out, one component unseen,
+both components unseen (component-disjoint), and size band held out. Metrics include balanced
+accuracy, the Matthews correlation coefficient, ROC-AUC, average precision, the Brier score, and
+enrichment at the top 1%, 5%, 10% and 50% reported beside the ceiling the base rate imposes.
