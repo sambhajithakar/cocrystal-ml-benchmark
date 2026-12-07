@@ -1,0 +1,15 @@
+{
+  "epochs": 40,
+  "hidden": 256,
+  "batch": 64,
+  "folds": 5,
+  "fingerprint_bits": 1024,
+  "fingerprint_radius": 2,
+  "feature_dim": 2048,
+  "init_seed": 3,
+  "fold_seed": 0,
+  "parameters": 557569,
+  "symmetric_pair_representation": true,
+  "uses_descriptors": false,
+  "uses_component_frequency": false
+}

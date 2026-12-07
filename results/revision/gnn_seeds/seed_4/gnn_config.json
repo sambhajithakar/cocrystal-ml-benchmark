@@ -1,0 +1,14 @@
+{
+  "epochs": 40,
+  "hidden": 64,
+  "batch": 64,
+  "folds": 5,
+  "atom_feature_dim": 22,
+  "descriptor_dim": 20,
+  "bond_channels": 4,
+  "parameters": 70721,
+  "init_seed": 4,
+  "fold_seed": 0,
+  "symmetric_pair_representation": true,
+  "uses_component_frequency": false
+}

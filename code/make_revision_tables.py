@@ -392,13 +392,66 @@ def table_gnn(res: str) -> tuple[str, str]:
             "in the architectural family of the published models and is not "
             "either of them", md(out))
 
+def table_representation_runs(res: str) -> tuple[str, str]:
+    """The protocol penalty for every representation, over repeated runs.
+
+    The point of the table is the last column. Every row is measured on the
+    same partitions, so the penalties are paired, and the two neural rows carry
+    the spread over repeated weight initialisations so that a single lucky run
+    cannot carry the comparison.
+    """
+    with open(f"{res}/gnn_penalty_summary.json") as fh:
+        pen = json.load(fh)
+    with open(f"{res}/gnn_seed_summary.json") as fh:
+        seeds = json.load(fh)
+
+    label = {"random_forest": "Random forest", "extra_trees": "Extremely randomized trees",
+             "grad_boost": "Histogram gradient boosting", "logistic": "Logistic regression",
+             "naive_bayes": "Gaussian naive Bayes"}
+    rows = []
+    for key in ("random_forest", "extra_trees", "grad_boost", "logistic", "naive_bayes"):
+        fam = pen["descriptor_families"][key]
+        strict = fam["balanced_acc_both_unseen"]
+        rows.append({"Model": label[key], "Representation": "Per-molecule descriptors",
+                     "Runs": "1", "Random": f3(strict + fam["penalty_balanced_acc"]),
+                     "Component-disjoint": f3(strict),
+                     "Penalty": f3(fam["penalty_balanced_acc"])})
+
+    def neural(tag, model, rep):
+        if tag not in seeds:
+            return
+        g = seeds[tag]
+        def pm(key, fmt=f3):
+            v = g[key]
+            return fmt(v["mean"]) if v["n_runs"] < 2 else f"{fmt(v['mean'])} ± {fmt(v['sd'])}"
+        rows.append({"Model": model, "Representation": rep, "Runs": str(g["n_runs"]),
+                     "Random": pm("balanced_acc_random"),
+                     "Component-disjoint": pm("balanced_acc_both_unseen"),
+                     "Penalty": pm("penalty_balanced_acc")})
+
+    neural("fp_mlp", "Fingerprint network", "Morgan fingerprints only")
+    neural("pair_gnn", "Pair graph network", "Molecular graphs with descriptors")
+
+    out = pd.DataFrame(rows)[["Model", "Representation", "Runs", "Random",
+                              "Component-disjoint", "Penalty"]]
+    return ("Balanced accuracy under a random split over pairs and under the "
+            "component-disjoint protocol, and the penalty between them, for every "
+            "representation evaluated in this work. All rows use the same five "
+            "partitions, so the penalties are paired. For the two neural rows the "
+            "value is the mean over repeated weight initialisations, with the "
+            "standard deviation over those runs where there is more than one; the "
+            "partitions are identical across runs. A penalty is read together with the "
+            "random-split score beside it: the two weakest rows lose little "
+            "because they learn little", md(out))
+
 
 BUILDERS = [table_protocols, table_models, table_penalty, table_external,
             table_folds, table_importance, table_calibration, table_threshold,
             table_correlation, table_hyperparameters, table_constant,
             table_baserate, table_sizebands, table_matched,
             table_representation, table_repartition, table_ablation,
-            table_nested, table_nested_picks, table_solvation, table_gnn]
+            table_nested, table_nested_picks, table_solvation, table_gnn,
+            table_representation_runs]
 
 
 def main() -> None:

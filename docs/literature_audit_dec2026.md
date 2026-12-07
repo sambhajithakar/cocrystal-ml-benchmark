@@ -5,8 +5,11 @@ Sources: PubMed (via the PubMed MCP server) and web search.
 PubMed query: ("cocrystal" OR "cocrystals") AND (predict*) AND ("machine learning"),
 date range 2026/01/01-2026/12/31, 60 records returned, 25 screened in detail.
 
-Only abstracts and bibliographic metadata were read for the records below.
-Full texts were not retrieved, and no claim here depends on full-text content.
+Abstracts and bibliographic metadata were read for every record below. The full
+text was retrieved for one record only, number 7, through PubMed Central; every
+value attributed to that paper in the manuscript comes from that full text and is
+marked as such here. For all other records only the abstract was read, and no
+claim in the manuscript depends on their full-text content.
 
 ## Records published in 2026 that bear on this manuscript
 
@@ -65,14 +68,18 @@ Machine Learning Accelerates Crystallization for Structure Determination.
 Angew. Chem. Int. Ed. 65(25), e1218503.
 DOI 10.1002/anie.1218503
 
-Relevance: MEDIUM. Reports an MCC model with over 95 per cent prediction
-accuracy and, importantly, prospective experimental validation: 114 successful
-co-crystals among 120 predicted compounds. The application is the crystalline
-mate strategy for structure determination rather than pharmaceutical formability,
-and the chemical space is narrower.
-ACTION: cite in the Discussion as an example in which a high reported accuracy
-was followed by prospective experimental confirmation in a restricted chemical
-domain. This is a fair counterweight and should not be omitted.
+Relevance: NOT ESTABLISHED, and the record is NOT cited. This entry came from a
+web search, not from PubMed. The identifier returned with it,
+DOI 10.1002/anie.1218503, does not have the form Angewandte Chemie DOIs take, and
+a PubMed search on 7 December 2026 returned no record matching the title, the
+author and the year. The reported figures, an accuracy above 95 per cent and 114
+confirmed co-crystals among 120 predictions, could therefore not be verified
+against a source we were able to open.
+ACTION: do not cite. A paper whose existence we cannot confirm must not appear in
+the reference list, however useful the counterweight would have been. If the
+correct identifier is found later, the record should be re-checked and the
+Discussion may cite it then as an example of a high reported accuracy followed by
+prospective experimental confirmation in a restricted chemical domain.
 
 ### 6. Alotaibi et al. (2026)
 Utilization of advanced machine learning models for analysis of pharmaceutical
@@ -82,6 +89,67 @@ DOI 10.1038/s41598-026-58509-8
 
 Relevance: LOW for this manuscript. A regression study on 181 samples predicting
 Hansen solubility parameters, not formability classification. Not cited.
+
+### 7. Liu, Liu, Du, Lan, Zheng, Yang and Gao (2026) -- FULL TEXT READ
+Rational High-Throughput Screening of Cocrystals: An Explainable Deep Learning
+Framework Based on Morgan Fingerprints and Cross-Attention.
+ACS Phys. Chem. Au 6(5), 1203-1219.
+DOI 10.1021/acsphyschemau.6c00065
+
+Relevance: HIGHEST of all records. This is the paper Reviewer 1 showed we had
+described incorrectly, so the full text was retrieved (PubMed Central
+PMC13614126) and the following were read directly from it rather than inferred:
+
+  - the full data set is 7,736 records, 6,697 positive and 1,039 negative,
+    partitioned 7:1:2 by stratified sampling (our first revision wrongly called
+    7,736 the size of the training set; corrected in the Introduction);
+  - a separate external set of 672 records, 456 positive and 216 negative, built
+    from the literature with every record containing a molecule of the main data
+    set excluded, so it is molecule-independent by construction;
+  - balanced accuracy 0.9507 on the internal test split and 0.9458 on that
+    external set, with AUC 0.9878 and 0.9811 respectively.
+
+Relevance to the central result: this is a second, independently built deep pair
+model whose balanced accuracy falls by 0.005 when the evaluation set is made
+molecule-independent, where our tree ensembles on per-molecule descriptors lose
+0.171 to 0.185 on identical folds. It therefore corroborates the DIRECTION of the
+representation effect reported in Section 3.11. It does not corroborate the SIZE,
+because their external set differs from their training folds in composition and
+base rate (0.679 against their own) and is not a paired comparison on identical
+folds.
+ACTION: cite in the Introduction for the accurate description of their split, and
+in Section 4.3 for the comparison above, stating explicitly that the comparison
+is not paired.
+
+### 8. Li, Liu, Xu, Ding and Jiang (2026)
+Transfer learning-based multimodal prediction for efficient screening of
+afatinib co-amorphous systems. Int. J. Pharm. 705, 127510.
+DOI 10.1016/j.ijpharm.2026.127510
+
+Relevance: MEDIUM, and new to this search. Transfers molecular graph
+representations learned on a larger co-crystal data set to the co-amorphous
+problem, reporting AUC-ROC 0.924 and MCC 0.771. Abstract only.
+ACTION: cite in Section 4.3. It is the reason the choice of representation now
+matters beyond this one task: a representation selected under a random split is
+liable to be carried into the next problem together with the protocol that
+flattered it.
+
+### 9. Truchon and Bayly (2007) -- prior art, not a 2026 record
+Evaluating Virtual Screening Methods: Good and Bad Metrics for the "Early
+Recognition" Problem. J. Chem. Inf. Model. 47(2), 488-508.
+DOI 10.1021/ci600426e
+
+Relevance: HIGH as prior art for Reviewer 1's second criticism. Retrieved after
+the reviewer pointed out that our enrichment ceiling follows from the base rate.
+The abstract states that the enrichment factor "is not sensitive to ranking
+performance before and after the cutoff" and examines "saturation effects"
+arising from the number of actives available. The saturation of the enrichment
+factor is therefore established prior art in the target journal, published
+nineteen years before this manuscript.
+ACTION: cite in Section 4.3 and in the response to Reviewer 1, point 2, and claim
+no priority for the observation. Our contribution on that point is only the
+empirical statement that on the public tables this field trains on, the base rate
+puts every model in the saturated regime already.
 
 ## Consequences for the manuscript's novelty statement
 
@@ -99,6 +167,18 @@ Hansen solubility parameters, not formability classification. Not cited.
 4. Record 2 shows that accuracies above 97 per cent under random partitions were
    still being reported in 2026. The manuscript's contribution is therefore
    framed as quantification and reporting practice, not as discovery.
+5. The one result of this revision that we do not find in any record above is
+   that the SIZE of the protocol penalty is a property of the molecular
+   representation, to the point that the ranking of two model families inverts
+   between protocols, so a comparison run under a random split can select the
+   weaker representation. Records 1, 2 and 7 and Yu et al. (2025) each evaluate
+   their own single architecture; none varies the representation with the folds
+   held fixed. Records 7 and Yu et al. report small declines for deep pair models
+   and are consistent with the finding, which Section 4.3 says in those terms.
+   This is stated as a measurement on this table under repeated training runs,
+   not as a claim about graph models as a class.
+6. The saturation of the enrichment factor is prior art, record 9, and no
+   priority is claimed for it.
 
 No priority claim of the form "first", "no published model" or "never reported"
 is used anywhere in the revised manuscript or response.

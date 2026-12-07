@@ -203,10 +203,15 @@ def main() -> None:
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--protocols", default="random,anchor_held_out,one_unseen,both_unseen")
+    # Seed for weight initialisation and mini-batch order ONLY. The fold
+    # construction below always uses SEED, so every run of this script is
+    # evaluated on exactly the same partitions as the descriptor models and
+    # repeats remain paired fold by fold.
+    ap.add_argument("--init-seed", type=int, default=SEED)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
+    torch.manual_seed(args.init_seed)
+    np.random.seed(args.init_seed)
     device = torch.device("cpu")
 
     raw = pd.read_csv(args.table, sep="\t", header=None,
@@ -260,7 +265,7 @@ def main() -> None:
             n_neg = int(len(tr) - n_pos)
             pos_weight = torch.tensor([n_neg / max(n_pos, 1)], dtype=torch.float32)
 
-            rng = np.random.default_rng(SEED + k)
+            rng = np.random.default_rng(args.init_seed * 1000 + k)
             for epoch in range(args.epochs):
                 order = rng.permutation(tr)
                 batches = []
@@ -300,6 +305,8 @@ def main() -> None:
                    "parameters": sum(p.numel() for p in
                                      PairGNN(ATOM_DIM, D.shape[1],
                                              hidden=args.hidden).parameters()),
+                   "init_seed": args.init_seed,
+                   "fold_seed": SEED,
                    "symmetric_pair_representation": True,
                    "uses_component_frequency": False}, fh, indent=2)
     print(out[["protocol", "balanced_acc", "mcc", "roc_auc"]].to_string(index=False))

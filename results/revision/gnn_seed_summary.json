@@ -1,0 +1,233 @@
+{
+  "pair_gnn": {
+    "n_runs": 5,
+    "init_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "per_run": {
+      "0": {
+        "balanced_acc_random": 0.9185336703328486,
+        "balanced_acc_both_unseen": 0.851906808864477,
+        "penalty_balanced_acc": 0.0666268614683716,
+        "mcc_random": 0.7615841987146484,
+        "mcc_both_unseen": 0.6118937971287288,
+        "penalty_mcc": 0.14969040158591962,
+        "roc_auc_random": 0.9791466949023564,
+        "roc_auc_both_unseen": 0.9217842076758592,
+        "penalty_roc_auc": 0.05736248722649717
+      },
+      "1": {
+        "balanced_acc_random": 0.9241703941263444,
+        "balanced_acc_both_unseen": 0.8044333306490665,
+        "penalty_balanced_acc": 0.11973706347727786,
+        "mcc_random": 0.7517674217075501,
+        "mcc_both_unseen": 0.5607354842547829,
+        "penalty_mcc": 0.19103193745276714,
+        "roc_auc_random": 0.980611591062678,
+        "roc_auc_both_unseen": 0.9121522240280532,
+        "penalty_roc_auc": 0.06845936703462485
+      },
+      "2": {
+        "balanced_acc_random": 0.9169891454982654,
+        "balanced_acc_both_unseen": 0.8067482660813596,
+        "penalty_balanced_acc": 0.11024087941690575,
+        "mcc_random": 0.755734248192071,
+        "mcc_both_unseen": 0.5724398643609178,
+        "penalty_mcc": 0.18329438383115326,
+        "roc_auc_random": 0.978461927004993,
+        "roc_auc_both_unseen": 0.925964822105106,
+        "penalty_roc_auc": 0.052497104899887015
+      },
+      "3": {
+        "balanced_acc_random": 0.9193313393040856,
+        "balanced_acc_both_unseen": 0.8131099995841187,
+        "penalty_balanced_acc": 0.10622133971996695,
+        "mcc_random": 0.7610995261542388,
+        "mcc_both_unseen": 0.5908666481640784,
+        "penalty_mcc": 0.1702328779901604,
+        "roc_auc_random": 0.97894729090718,
+        "roc_auc_both_unseen": 0.9224395814831254,
+        "penalty_roc_auc": 0.056507709424054586
+      },
+      "4": {
+        "balanced_acc_random": 0.9259394641489678,
+        "balanced_acc_both_unseen": 0.8022737284071008,
+        "penalty_balanced_acc": 0.12366573574186701,
+        "mcc_random": 0.7528513324549939,
+        "mcc_both_unseen": 0.5378348220937982,
+        "penalty_mcc": 0.21501651036119573,
+        "roc_auc_random": 0.9803454124043944,
+        "roc_auc_both_unseen": 0.912864428941891,
+        "penalty_roc_auc": 0.06748098346250342
+      }
+    },
+    "penalty_balanced_acc": {
+      "mean": 0.10529837596487783,
+      "sd": 0.022729946316358208,
+      "min": 0.0666268614683716,
+      "max": 0.12366573574186701,
+      "n_runs": 5
+    },
+    "penalty_mcc": {
+      "mean": 0.18185322224423922,
+      "sd": 0.02426730759483662,
+      "min": 0.14969040158591962,
+      "max": 0.21501651036119573,
+      "n_runs": 5
+    },
+    "balanced_acc_random": {
+      "mean": 0.9209928026821024,
+      "sd": 0.0038536868829608406,
+      "min": 0.9169891454982654,
+      "max": 0.9259394641489678,
+      "n_runs": 5
+    },
+    "balanced_acc_both_unseen": {
+      "mean": 0.8156944267172245,
+      "sd": 0.020645684187593088,
+      "min": 0.8022737284071008,
+      "max": 0.851906808864477,
+      "n_runs": 5
+    },
+    "mcc_random": {
+      "mean": 0.7566073454447005,
+      "sd": 0.004561895170062702,
+      "min": 0.7517674217075501,
+      "max": 0.7615841987146484,
+      "n_runs": 5
+    },
+    "mcc_both_unseen": {
+      "mean": 0.5747541232004612,
+      "sd": 0.028301420751754545,
+      "min": 0.5378348220937982,
+      "max": 0.6118937971287288,
+      "n_runs": 5
+    }
+  },
+  "gnn_penalty_balanced_acc_mean": 0.10529837596487783,
+  "gnn_penalty_balanced_acc_sd": 0.022729946316358208,
+  "gnn_penalty_balanced_acc_min": 0.0666268614683716,
+  "gnn_penalty_balanced_acc_max": 0.12366573574186701,
+  "gnn_runs": 5,
+  "gnn_balanced_acc_both_unseen_mean": 0.8156944267172245,
+  "gnn_balanced_acc_both_unseen_sd": 0.020645684187593088,
+  "gnn_balanced_acc_random_mean": 0.9209928026821024,
+  "gnn_balanced_acc_random_sd": 0.0038536868829608406,
+  "fp_mlp": {
+    "n_runs": 4,
+    "init_seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "per_run": {
+      "0": {
+        "balanced_acc_random": 0.9266130332215736,
+        "balanced_acc_both_unseen": 0.7138686122342512,
+        "penalty_balanced_acc": 0.21274442098732238,
+        "mcc_random": 0.8301626717487072,
+        "mcc_both_unseen": 0.4524644124545259,
+        "penalty_mcc": 0.37769825929418127,
+        "roc_auc_random": 0.9806175853794684,
+        "roc_auc_both_unseen": 0.825923196597292,
+        "penalty_roc_auc": 0.15469438878217645
+      },
+      "1": {
+        "balanced_acc_random": 0.9293704040351524,
+        "balanced_acc_both_unseen": 0.6972859622405704,
+        "penalty_balanced_acc": 0.23208444179458199,
+        "mcc_random": 0.8223539461620899,
+        "mcc_both_unseen": 0.4497278779474302,
+        "penalty_mcc": 0.3726260682146597,
+        "roc_auc_random": 0.979677698051624,
+        "roc_auc_both_unseen": 0.8095998681762404,
+        "penalty_roc_auc": 0.17007782987538356
+      },
+      "2": {
+        "balanced_acc_random": 0.9271805607385368,
+        "balanced_acc_both_unseen": 0.7215390256170904,
+        "penalty_balanced_acc": 0.20564153512144645,
+        "mcc_random": 0.8052048113592465,
+        "mcc_both_unseen": 0.4626992011604406,
+        "penalty_mcc": 0.3425056101988059,
+        "roc_auc_random": 0.9806510297717592,
+        "roc_auc_both_unseen": 0.8144863773457296,
+        "penalty_roc_auc": 0.16616465242602962
+      },
+      "3": {
+        "balanced_acc_random": 0.9279749919267845,
+        "balanced_acc_both_unseen": 0.6964931772235516,
+        "penalty_balanced_acc": 0.2314818147032328,
+        "mcc_random": 0.8270316124496923,
+        "mcc_both_unseen": 0.4300616218968741,
+        "penalty_mcc": 0.3969699905528182,
+        "roc_auc_random": 0.9828512798226592,
+        "roc_auc_both_unseen": 0.8199237742167911,
+        "penalty_roc_auc": 0.1629275056058681
+      }
+    },
+    "penalty_balanced_acc": {
+      "mean": 0.2204880531516459,
+      "sd": 0.013363157802063487,
+      "min": 0.20564153512144645,
+      "max": 0.23208444179458199,
+      "n_runs": 4
+    },
+    "penalty_mcc": {
+      "mean": 0.3724499820651162,
+      "sd": 0.0225497349793003,
+      "min": 0.3425056101988059,
+      "max": 0.3969699905528182,
+      "n_runs": 4
+    },
+    "balanced_acc_random": {
+      "mean": 0.9277847474805119,
+      "sd": 0.001195610803786018,
+      "min": 0.9266130332215736,
+      "max": 0.9293704040351524,
+      "n_runs": 4
+    },
+    "balanced_acc_both_unseen": {
+      "mean": 0.7072966943288659,
+      "sd": 0.012422625115316941,
+      "min": 0.6964931772235516,
+      "max": 0.7215390256170904,
+      "n_runs": 4
+    },
+    "mcc_random": {
+      "mean": 0.821188260429934,
+      "sd": 0.011128256658416153,
+      "min": 0.8052048113592465,
+      "max": 0.8301626717487072,
+      "n_runs": 4
+    },
+    "mcc_both_unseen": {
+      "mean": 0.44873827836481767,
+      "sd": 0.013645368502600874,
+      "min": 0.4300616218968741,
+      "max": 0.4626992011604406,
+      "n_runs": 4
+    }
+  },
+  "fp_mlp_runs": 4,
+  "fp_mlp_penalty_balanced_acc_mean": 0.2204880531516459,
+  "fp_mlp_penalty_balanced_acc_sd": 0.013363157802063487,
+  "fp_mlp_balanced_acc_random_mean": 0.9277847474805119,
+  "fp_mlp_balanced_acc_random_sd": 0.001195610803786018,
+  "fp_mlp_balanced_acc_both_unseen_mean": 0.7072966943288659,
+  "fp_mlp_balanced_acc_both_unseen_sd": 0.012422625115316941,
+  "fp_mlp_penalty_balanced_acc_min": 0.20564153512144645,
+  "fp_mlp_penalty_balanced_acc_max": 0.23208444179458199,
+  "fp_beats_gnn_under_random_in_every_run": true,
+  "gnn_beats_fp_under_component_disjoint_in_every_run": true,
+  "ranking_inverts_between_protocols_in_every_run": true,
+  "ensemble_penalty_balanced_acc_min": 0.17093436464713618,
+  "ensemble_penalty_balanced_acc_max": 0.1845789117176777,
+  "gnn_penalty_below_every_ensemble_in_every_run": true,
+  "gnn_beats_every_ensemble_under_component_disjoint_in_every_run": true
+}

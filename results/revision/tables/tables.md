@@ -418,3 +418,16 @@
 | Anchor held out | 5 | 0.896 | 0.722 | 0.968 |
 | One component unseen | 5 | 0.869 | 0.687 | 0.949 |
 | Both components unseen | 5 | 0.852 | 0.612 | 0.922 |
+
+
+**Table R22.** Balanced accuracy under a random split over pairs and under the component-disjoint protocol, and the penalty between them, for every representation evaluated in this work. All rows use the same five partitions, so the penalties are paired. For the two neural rows the value is the mean over repeated weight initialisations, with the standard deviation over those runs where there is more than one; the partitions are identical across runs. A penalty is read together with the random-split score beside it: the two weakest rows lose little because they learn little
+
+| Model | Representation | Runs | Random | Component-disjoint | Penalty |
+|---|---|---|---|---|---|
+| Random forest | Per-molecule descriptors | 1 | 0.849 | 0.664 | 0.185 |
+| Extremely randomized trees | Per-molecule descriptors | 1 | 0.859 | 0.688 | 0.171 |
+| Histogram gradient boosting | Per-molecule descriptors | 1 | 0.877 | 0.700 | 0.177 |
+| Logistic regression | Per-molecule descriptors | 1 | 0.622 | 0.590 | 0.032 |
+| Gaussian naive Bayes | Per-molecule descriptors | 1 | 0.678 | 0.668 | 0.010 |
+| Fingerprint network | Morgan fingerprints only | 4 | 0.928 ± 0.001 | 0.707 ± 0.012 | 0.220 ± 0.013 |
+| Pair graph network | Molecular graphs with descriptors | 5 | 0.921 ± 0.004 | 0.816 ± 0.021 | 0.105 ± 0.023 |
