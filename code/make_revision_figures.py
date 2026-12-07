@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 
 import matplotlib
@@ -35,7 +36,6 @@ SERIES = [
 CUTS = ["1pct", "5pct", "10pct", "50pct"]
 CUT_LABEL = ["Top 1%", "Top 5%", "Top 10%", "Top 50%"]
 DATASET_LABEL = {
-    "ccgnet_heldout_test": "Distributed\ntest set",
     "energetic_cocrystals": "Energetic\nco-crystals",
     "energetic_cocrystals_fully_unseen_subset": "Energetic,\nnovel pairs only",
 }
@@ -73,10 +73,17 @@ def figure_enrichment(res: str, outdir: str) -> None:
     main = main[(main["protocol"] == "both_unseen")
                 & (main["feature_set"] == "physics+structural")].iloc[0]
 
-    rows = [("Main table,\ncomponent-disjoint CV", main)]
+    # The distributed held-out test set, evaluated under the partition its own
+    # authors published rather than against a model trained on a table that
+    # contains it. The resubstitution row is deliberately not plotted.
+    with open(f"{res}/published_split_report.json") as fh:
+        published = json.load(fh)["trained_on_published_cv_only"]
+
+    rows = [("Main table,\ncomponent-disjoint", main),
+            ("Distributed\ntest set", published)]
     rows += [(DATASET_LABEL[k], ext.loc[k]) for k in DATASET_LABEL]
 
-    fig, ax = plt.subplots(figsize=(5.6, 3.0))
+    fig, ax = plt.subplots(figsize=(6.6, 3.2))
     width = 0.19
     for j, c in enumerate(CUTS):
         offset = (j - 1.5) * width
@@ -91,13 +98,19 @@ def figure_enrichment(res: str, outdir: str) -> None:
                 ax.plot([i + offset], [observed], marker="o", markersize=4.0,
                         color="#b3261e", zorder=4)
             else:
-                # Below the no-enrichment line, so it cannot be drawn inside
-                # the bar. Printed instead, because omitting it would read as
-                # a missing measurement rather than a value of zero.
+                # At or below the no-enrichment line, so there is no position
+                # for a filled marker inside the bar. An open marker sits on
+                # the line with the value beside it, because omitting it would
+                # read as a missing measurement rather than a value of zero.
+                ax.plot([i + offset], [1.0], marker="o", markersize=4.0,
+                        markerfacecolor="white", markeredgecolor="#b3261e",
+                        markeredgewidth=0.9, zorder=4)
                 ax.annotate(f"{observed:.2f}", xy=(i + offset, 1.0),
-                            xytext=(0, -11), textcoords="offset points",
+                            xytext=(0, 7), textcoords="offset points",
                             fontsize=6.5, color="#b3261e", ha="center",
-                            annotation_clip=False)
+                            zorder=5,
+                            bbox=dict(boxstyle="square,pad=0.12", fc="white",
+                                      ec="none"))
     ax.axhline(1.0, color="#777777", linewidth=0.6)
     ax.set_xticks(range(len(rows)))
     ax.set_xticklabels([f"{name}\np = {float(row['base_rate']):.3f}"

@@ -1,6 +1,9 @@
 {
   "n_features": 33,
-  "n_pairs": 1089,
+  "n_unordered_feature_pairs": 528,
+  "n_pairs_with_defined_correlation": 406,
+  "n_pairs_undefined_constant_column": 122,
+  "constant_columns_in_this_block": 4,
   "pairs_abs_rho_above_0.9": 6,
   "pairs_abs_rho_above_0.7": 17,
   "max_abs_rho": 0.950448559558302,

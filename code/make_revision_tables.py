@@ -219,9 +219,186 @@ def table_constant(res: str) -> tuple[str, str]:
     return "Feature columns carrying no information", md(out)
 
 
+def table_baserate(res: str) -> tuple[str, str]:
+    """Metrics on one fixed set of predictions as the base rate is resampled."""
+    d = pd.read_csv(f"{res}/base_rate_sensitivity.csv")
+    out = pd.DataFrame({
+        "Base rate": d["target_base_rate"].map(f3),
+        "n": d["n_evaluated"].astype(int),
+        "Balanced acc.": d["balanced_acc"].map(f3),
+        "ROC-AUC": d["roc_auc"].map(f3),
+        "MCC": d["mcc"].map(f3),
+        "Precision": d["precision"].map(f3),
+        "Brier": d["brier"].map(f3),
+        "EF 10%": d["enrichment_top10pct"].map(f2),
+        "EF ceiling 10%": d["enrichment_ceiling_top10pct"].map(f2),
+    })
+    return ("Effect of the evaluation set's base rate on each metric, with the "
+            "model and its predictions held fixed", md(out))
+
+
+def table_sizebands(res: str) -> tuple[str, str]:
+    """Per-band results of the molecule-level size-held-out protocol."""
+    d = pd.read_csv(f"{res}/molecule_size_held_out.csv")
+    out = pd.DataFrame({
+        "Band": d["band"].astype(int),
+        "Heavy atoms held out": [
+            f"{int(a)}-{int(b)}" for a, b in
+            zip(d["min_test_molecule_size"], d["max_test_molecule_size"])],
+        "Test pairs": d["n_test"].astype(int),
+        "Training pairs": d["n_train"].astype(int),
+        "Test base rate": d["test_base_rate"].map(f3),
+        "Balanced acc.": d["balanced_acc"].map(f3),
+        "MCC": d["mcc"].map(f3),
+        "ROC-AUC": d["roc_auc"].map(f3),
+    })
+    return ("Molecule-level size-held-out protocol, by band. Both components of "
+            "every test pair fall inside the band", md(out))
+
+
+def table_matched(res: str) -> tuple[str, str]:
+    """Component-disjoint folds against random splits of the same training size."""
+    d = pd.read_csv(f"{res}/matched_training_size.csv")
+    out = pd.DataFrame({
+        "Fold": d["fold"].astype(int),
+        "Training pairs": d["n_train"].astype(int),
+        "Test pairs": d["n_test"].astype(int),
+        "Component-disjoint bal. acc.": d["strict_balanced_acc"].map(f3),
+        "Size-matched random bal. acc.": d["matched_random_balanced_acc"].map(f3),
+        "Component-disjoint MCC": d["strict_mcc"].map(f3),
+        "Size-matched random MCC": d["matched_random_mcc"].map(f3),
+    })
+    return ("Component-disjoint folds against random splits subsampled to the "
+            "same training size", md(out))
+
+
+def table_representation(res: str) -> tuple[str, str]:
+    """The four protocols under the anchor-based and order-invariant features."""
+    d = pd.read_csv(f"{res}/representation_comparison.csv")
+    label = {"anchor_based": "Anchor and partner roles",
+             "symmetric": "Order-invariant (sum and absolute difference)"}
+    out = pd.DataFrame({
+        "Representation": [label.get(v, v) for v in d["representation"]],
+        "Features": d["n_features"].astype(int),
+        "Protocol": [PROTOCOL_LABEL.get(v, v) for v in d["protocol"]],
+        "Balanced acc.": d["balanced_acc"].map(f3),
+        "MCC": d["mcc"].map(f3),
+    })
+    return ("The four protocols under a representation that assigns the two "
+            "components to roles and under one that does not", md(out))
+
+
+def table_repartition(res: str) -> tuple[str, str]:
+    """Paired protocol penalties with empirical repartition intervals."""
+    d = pd.read_csv(f"{res}/repartition_intervals.csv")
+    out = pd.DataFrame({
+        "Metric": ["Balanced accuracy" if m == "balanced_acc" else "MCC"
+                   for m in d["metric"]],
+        "Stricter protocol": [PROTOCOL_LABEL.get(v, v)
+                              for v in d["strict_protocol"]],
+        "Partitions": d["n_partitions"].astype(int),
+        "Paired penalty": d["paired_penalty_mean"].map(f3),
+        "SD": d["paired_penalty_sd"].map(f3),
+        "Repartition interval": [f"{lo:.3f} to {hi:.3f}" for lo, hi in
+                                 zip(d["repartition_interval_lo"],
+                                     d["repartition_interval_hi"])],
+    })
+    return ("Penalty for a stricter protocol, paired within each partition, "
+            "with empirical repartition intervals over 50 partitions", md(out))
+
+
+def table_ablation(res: str) -> tuple[str, str]:
+    """Paired feature-ablation differences, fold by fold on identical splits."""
+    d = pd.read_csv(f"{res}/ablation_paired_differences.csv")
+    out = pd.DataFrame({
+        "Protocol": [PROTOCOL_LABEL.get(v, v) for v in d["protocol"]],
+        "Metric": ["Balanced accuracy" if m == "balanced_acc" else "MCC"
+                   for m in d["metric"]],
+        "From": [FEATURE_LABEL.get(v, v) for v in d["from_feature_set"]],
+        "To": [FEATURE_LABEL.get(v, v) for v in d["to_feature_set"]],
+        "Folds": d["n_folds"].astype(int),
+        "Paired difference": d["paired_mean_difference"].map(f3),
+        "SD": d["paired_sd"].map(f3),
+        "Fold range": [f"{lo:.3f} to {hi:.3f}" for lo, hi in
+                       zip(d["min_fold_difference"], d["max_fold_difference"])],
+        "Folds improved": d["folds_improved"].astype(int),
+    })
+    return ("Effect of adding a feature block, computed paired fold by fold on "
+            "identical splits", md(out))
+
+
+def table_nested(res: str) -> tuple[str, str]:
+    """Model families under nested hyperparameter selection."""
+    d = pd.read_csv(f"{res}/tuned_model_families_nested.csv")
+    out = pd.DataFrame({
+        "Model family": [MODEL_LABEL.get(v, v) for v in d["model"]],
+        "Protocol": [PROTOCOL_LABEL.get(v, v) for v in d["protocol"]],
+        "Balanced acc.": d["balanced_acc"].map(f3),
+        "MCC": d["mcc"].map(f3),
+        "ROC-AUC": d["roc_auc"].map(f3),
+    })
+    return ("Model families with hyperparameters selected inside each outer "
+            "training fold", md(out))
+
+
+def table_nested_picks(res: str) -> tuple[str, str]:
+    """Which setting the inner loop selected, per fold."""
+    d = pd.read_csv(f"{res}/nested_selected_hyperparameters.csv")
+    out = pd.DataFrame({
+        "Model family": [MODEL_LABEL.get(v, v) for v in d["model"]],
+        "Protocol": [PROTOCOL_LABEL.get(v, v) for v in d["protocol"]],
+        "Fold": d["fold"].astype(int),
+        "Training pairs": d["n_train"].astype(int),
+        "Selected setting": d["selected"],
+        "Inner ROC-AUC": d["inner_roc_auc"].map(f3),
+    })
+    return ("Hyperparameters selected by the inner loop of each outer training "
+            "fold", md(out))
+
+
+def table_solvation(res: str) -> tuple[str, str]:
+    """What the component SMILES do and do not establish about solvation."""
+    with open(f"{res}/solvate_report.json") as fh:
+        r = json.load(fh)
+    rows = [
+        ("Distinct component molecules", r["distinct_molecules"]),
+        ("Components that are water", r["components_that_are_water"]),
+        ("Components that are a common laboratory solvent",
+         r["components_that_are_a_common_solvent"]),
+        ("Component SMILES with more than one fragment",
+         r["multi_fragment_component_smiles"]),
+        ("Components with three or fewer heavy atoms",
+         r["components_with_three_or_fewer_heavy_atoms"]),
+    ]
+    out = pd.DataFrame(rows, columns=["Quantity", "Count"])
+    return ("Solvation checks on the component SMILES. These counts establish "
+            "that no record stands in for a hydrate or solvate; they do not "
+            "establish that the crystal form behind a positive record is "
+            "unsolvated", md(out))
+
+
+def table_gnn(res: str) -> tuple[str, str]:
+    """The pair graph neural network under the four protocols."""
+    d = pd.read_csv(f"{res}/gnn_protocol_comparison.csv")
+    out = pd.DataFrame({
+        "Protocol": [PROTOCOL_LABEL.get(v, v) for v in d["protocol"]],
+        "Folds": d["n_folds"].astype(int) if "n_folds" in d else d.get("folds"),
+        "Balanced acc.": d["balanced_acc"].map(f3),
+        "MCC": d["mcc"].map(f3),
+        "ROC-AUC": d["roc_auc"].map(f3),
+    })
+    return ("A pair graph neural network implemented for this work, under the "
+            "four protocols on the same curated table. It is a re-implementation "
+            "in the architectural family of the published models and is not "
+            "either of them", md(out))
+
+
 BUILDERS = [table_protocols, table_models, table_penalty, table_external,
             table_folds, table_importance, table_calibration, table_threshold,
-            table_correlation, table_hyperparameters, table_constant]
+            table_correlation, table_hyperparameters, table_constant,
+            table_baserate, table_sizebands, table_matched,
+            table_representation, table_repartition, table_ablation,
+            table_nested, table_nested_picks, table_solvation, table_gnn]
 
 
 def main() -> None:
@@ -231,13 +408,27 @@ def main() -> None:
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     chunks = []
+    missing = []
     for i, fn in enumerate(BUILDERS, start=1):
-        title, body = fn(args.results)
+        # A table whose result file has not been produced yet is skipped and
+        # named at the end, rather than stopping the whole run. The assembly
+        # step still fails on any token that cannot be resolved, so a skipped
+        # table cannot reach a document unnoticed.
+        try:
+            title, body = fn(args.results)
+        except FileNotFoundError as exc:
+            missing.append((f"R{i}", fn.__name__, os.path.basename(str(exc.filename))))
+            print(f"[table R{i}] SKIPPED, missing {os.path.basename(str(exc.filename))}")
+            continue
         text = f"**Table R{i}.** {title}\n\n{body}\n"
         with open(f"{args.outdir}/R{i}.md", "w") as fh:
             fh.write(text)
         chunks.append(text)
         print(f"[table R{i}] {title}")
+    if missing:
+        print("\n[incomplete] these tables were not produced:")
+        for ref, fn_name, fname in missing:
+            print(f"  {ref}  {fn_name}  needs {fname}")
     with open(f"{args.outdir}/tables.md", "w") as fh:
         fh.write("\n\n".join(chunks))
     print(f"[done] {args.outdir}/tables.md")

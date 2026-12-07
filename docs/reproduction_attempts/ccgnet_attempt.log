@@ -1,0 +1,29 @@
+=== python
+Python 3.13.18
+=== pip install tensorflow==1.15
+ERROR: Could not find a version that satisfies the requirement tensorflow==1.15 (from versions: 2.20.0rc0, 2.20.0, 2.21.0rc0, 2.21.0rc1, 2.21.0, 2.22.0rc0, 2.22.0rc1, 2.22.0)
+ERROR: No matching distribution found for tensorflow==1.15
+=== pip install tensorflow (any 1.x)
+ERROR: Could not find a version that satisfies the requirement tensorflow<2.0 (from versions: 2.20.0rc0, 2.20.0, 2.21.0rc0, 2.21.0rc1, 2.21.0, 2.22.0rc0, 2.22.0rc1, 2.22.0)
+ERROR: No matching distribution found for tensorflow<2.0
+=== pip install openbabel
+Installing collected packages: openbabel
+Successfully installed openbabel-3.2.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+=== pip install ccdc
+ERROR: Could not find a version that satisfies the requirement ccdc (from versions: none)
+ERROR: No matching distribution found for ccdc
+=== import Featurize.Coformer
+  File "/home/claude/saoge123/ccgnet/Featurize/Change_Hbond_Criterion.py", line 2, in <module>
+    import ccdc
+ModuleNotFoundError: No module named 'ccdc'
+=== model checkpoint format
+model_0
+model_1
+model_2
+model_3
+TestAcc-99.22-26.data-00000-of-00001
+TestAcc-99.22-26.index
+TestAcc-99.22-26.meta
+checkpoint
+history.dir

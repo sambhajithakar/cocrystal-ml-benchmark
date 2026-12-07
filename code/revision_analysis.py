@@ -517,17 +517,19 @@ GRIDS = {
 }
 
 
-def inner_select(X, y, frame, groups, model_kind, n_folds, seed):
-    """Pick hyperparameters on the training part only.
+def inner_select(X, y, frame, groups, model_kind, n_folds, seed,
+                 protocol: str = "anchor_held_out"):
+    """Pick hyperparameters by cross-validation on whatever rows it is given.
 
-    The selection runs its own grouped split inside the training fold, so no
-    test molecule is seen while choosing. This is what makes the tuned numbers
-    comparable with the untuned ones rather than optimistic.
+    This function is protocol-agnostic and does no restriction of its own: it
+    selects on exactly the rows passed to it. Calling it on the whole table
+    selects with the outer test folds visible, which is what stage_tuning did
+    and what stage_nested corrects; see the note in stage_nested.
     """
     best, best_score = None, -np.inf
     for params in GRIDS[model_kind]:
         scores = []
-        for tr, va in iter_splits(frame, y, groups, "anchor_held_out",
+        for tr, va in iter_splits(frame, y, groups, protocol,
                                   n_folds=3, seed=seed):
             if len(np.unique(y[tr])) < 2 or len(np.unique(y[va])) < 2:
                 continue
@@ -540,7 +542,15 @@ def inner_select(X, y, frame, groups, model_kind, n_folds, seed):
 
 
 def stage_tuning(frame, X, y, groups, out, n_folds, feature_sets, _params):
-    """R1.6: tune, and add two model families."""
+    """R1.6: tune, and add two model families.
+
+    NOTE. This stage selects one hyperparameter setting per family on the whole
+    table and then evaluates that setting under each protocol. The outer test
+    folds are therefore visible during selection, so the numbers it writes are
+    optimistic. It is kept because its output is cited in the first submission
+    and is preserved for comparison. The nested, non-optimistic version is
+    stage_nested, and the manuscript cites that one.
+    """
     cols = feature_sets["physics+structural"]
     chosen, rows = {}, []
     for kind in ("logistic", "random_forest", "extra_trees", "grad_boost",
@@ -564,6 +574,61 @@ def stage_tuning(frame, X, y, groups, out, n_folds, feature_sets, _params):
     with open(f"{out}/chosen_hyperparameters.json", "w") as fh:
         json.dump(chosen, fh, indent=2)
     return chosen
+
+
+# --------------------------------------------------------------------------
+# stage: nested hyperparameter selection, inside each outer training fold
+# --------------------------------------------------------------------------
+
+def stage_nested(frame, X, y, groups, out, n_folds, feature_sets, _params):
+    """Select hyperparameters inside each outer training fold only.
+
+    For every outer fold of every protocol, the grid is searched by an inner
+    cross-validation run on the training rows of that fold alone, using the
+    same protocol as the outer split so that the inner estimate is formed under
+    the same regime. No row of the outer test fold, and under the molecule-level
+    protocols no molecule of it, takes part in selection.
+
+    The selected setting may differ from fold to fold, which is the point: the
+    reported metric is then an estimate of the whole procedure, selection
+    included, rather than of a setting chosen with the answer in view.
+    """
+    cols = feature_sets["physics+structural"]
+    rows, picks = [], []
+    for kind in ("logistic", "naive_bayes", "random_forest", "extra_trees",
+                 "grad_boost"):
+        for protocol in PROTOCOLS:
+            t0 = time.time()
+            folds = []
+            for k, (tr, te) in enumerate(
+                    iter_splits(frame, y, groups, protocol, n_folds, SEED), 1):
+                if len(np.unique(y[tr])) < 2:
+                    continue
+                sub = frame.iloc[tr].reset_index(drop=True)
+                params, inner_auc = inner_select(
+                    X[cols].iloc[tr].reset_index(drop=True), y[tr], sub,
+                    groups[tr], kind, n_folds, SEED, protocol=protocol)
+                m = make_model(kind, **(params or {})).fit(X[cols].iloc[tr], y[tr])
+                s_te = m.predict_proba(X[cols].iloc[te])[:, 1]
+                folds.append(fold_metrics(y[te], s_te))
+                picks.append({"model": kind, "protocol": protocol, "fold": k,
+                              "selected": json.dumps(params),
+                              "inner_roc_auc": inner_auc,
+                              "n_train": int(len(tr)), "n_test": int(len(te))})
+            summary = summarise(folds, protocol=protocol, model=kind,
+                                n_features=len(cols))
+            summary["feature_set"] = "physics+structural"
+            summary["selection"] = "nested_within_training_fold"
+            rows.append(summary)
+            print(f"  [nested] {kind:>14s} {protocol:>16s}  "
+                  f"bACC {summary['balanced_acc']:.3f}  "
+                  f"MCC {summary['mcc']:.3f}  AUC {summary['roc_auc']:.3f}  "
+                  f"({time.time() - t0:.0f}s)")
+    pd.DataFrame(rows).to_csv(f"{out}/tuned_model_families_nested.csv",
+                              index=False)
+    pd.DataFrame(picks).to_csv(f"{out}/nested_selected_hyperparameters.csv",
+                               index=False)
+    return rows
 
 
 # --------------------------------------------------------------------------
@@ -752,15 +817,31 @@ def stage_correlation(frame, X, y, groups, out, n_folds, feature_sets, params):
     cols = feature_sets["physics+structural"]
     corr = X[cols].corr(method="spearman")
     corr.to_csv(f"{out}/feature_correlation_matrix.csv")
-    tri = corr.where(np.triu(np.ones(corr.shape), k=1).astype(bool))
+
+    # Each unordered pair once: the strict upper triangle, no diagonal and no
+    # mirror image. stack() in pandas 3 keeps the masked cells, so they are
+    # dropped explicitly rather than relied on. A pair involving a constant
+    # column has no defined rank correlation; those are counted separately
+    # instead of being silently absent from the denominator.
+    mask = np.triu(np.ones(corr.shape), k=1).astype(bool)
+    tri = corr.where(mask)
     pairs = (tri.stack().rename("spearman").reset_index()
              .rename(columns={"level_0": "feature_a", "level_1": "feature_b"}))
+    pairs = pairs[pairs["feature_a"] != pairs["feature_b"]]
+    n_unordered = len(cols) * (len(cols) - 1) // 2
+    pairs = pairs.dropna(subset=["spearman"])
+    assert len(pairs) <= n_unordered, "more pairs than the triangle holds"
     pairs["abs_spearman"] = pairs["spearman"].abs()
     pairs = pairs.sort_values("abs_spearman", ascending=False)
     pairs.to_csv(f"{out}/feature_correlation_pairs.csv", index=False)
+
+    constant = [c for c in cols if X[c].nunique(dropna=True) <= 1]
     summary = {
         "n_features": len(cols),
-        "n_pairs": int(len(pairs)),
+        "n_unordered_feature_pairs": int(n_unordered),
+        "n_pairs_with_defined_correlation": int(len(pairs)),
+        "n_pairs_undefined_constant_column": int(n_unordered - len(pairs)),
+        "constant_columns_in_this_block": len(constant),
         "pairs_abs_rho_above_0.9": int((pairs["abs_spearman"] > 0.9).sum()),
         "pairs_abs_rho_above_0.7": int((pairs["abs_spearman"] > 0.7).sum()),
         "max_abs_rho": float(pairs["abs_spearman"].max()),
@@ -778,9 +859,14 @@ def stage_correlation(frame, X, y, groups, out, n_folds, feature_sets, params):
 # --------------------------------------------------------------------------
 
 EXTERNAL_SETS = {
-    "ccgnet_heldout_test": "ccgnet_heldout_test_smiles.tab",
     "energetic_cocrystals": "ccgnet_energetic_smiles.tab",
 }
+
+# The distributed held-out test table is handled by the published_split stage
+# of audit_analysis.py instead of here. Every one of its pairs is also in the
+# main table, so a model fitted on the whole main table and scored on it is
+# being scored on its own training rows. That stage trains on the published
+# cross-validation identifiers only, which is what the distribution intends.
 
 
 def stage_external(frame, X, y, groups, out, n_folds, feature_sets, params):
@@ -814,6 +900,21 @@ def stage_external(frame, X, y, groups, out, n_folds, feature_sets, params):
         if len(np.unique(ye)) < 2:
             print(f"  [external] {name}: single class, skipped")
             continue
+
+        # Drop any pair that is already in the training table. Overlap at the
+        # level of the pair is training data, not an external evaluation, and
+        # 27 of the energetic table's pairs are in the main table.
+        train_pairs = {frozenset((a, b)) for a, b
+                       in zip(frame["smiles_a"], frame["smiles_b"])}
+        in_training = np.array([frozenset((a, b)) in train_pairs
+                                for a, b in zip(ext["smiles_a"], ext["smiles_b"])])
+        if in_training.any():
+            print(f"  [external] {name}: dropping {int(in_training.sum())} pairs "
+                  f"already present in the training table")
+            keep = ~in_training
+            ext = ext.loc[keep].reset_index(drop=True)
+            Xe = Xe.loc[keep].reset_index(drop=True)
+            ye = ye[keep]
 
         seen = np.array([(a in train_mols) + (b in train_mols)
                          for a, b in zip(ext["smiles_a"], ext["smiles_b"])])
@@ -874,6 +975,7 @@ STAGES = {
     "splits": stage_splits,
     "size": stage_size,
     "tuning": stage_tuning,
+    "nested": stage_nested,
     "importance": stage_importance,
     "calibration": stage_calibration,
     "bootstrap": stage_bootstrap,

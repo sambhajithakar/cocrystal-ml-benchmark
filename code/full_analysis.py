@@ -54,7 +54,10 @@ def load_pairs(path: str) -> pd.DataFrame:
     for line in open(path, encoding="utf-8", errors="replace"):
         p = line.rstrip("\n").split("\t")
         if len(p) >= 3 and p[2] in ("0", "1"):
-            rows.append({"smiles_a": p[0], "smiles_b": p[1], "label": int(p[2])})
+            rows.append({"smiles_a": p[0], "smiles_b": p[1], "label": int(p[2]),
+                         # Kept so a published fold partition keyed on this
+                         # identifier can be matched back to the curated rows.
+                         "pair_id": p[3] if len(p) > 3 else f"{p[0]}&{p[1]}"})
     return pd.DataFrame(rows)
 
 

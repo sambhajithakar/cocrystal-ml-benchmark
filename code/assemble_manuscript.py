@@ -61,7 +61,15 @@ def resolve(kind: str, body: str, results: str, relabel: dict | None = None) -> 
         name, key, spec = (parts + ["", ""])[:3]
         with open(os.path.join(results, f"{name.strip()}.json")) as fh:
             data = json.load(fh)
-        return fmt(data[key.strip()], spec.strip())
+        # A dotted key walks into nested objects, so a report that groups its
+        # numbers under a heading can be addressed without flattening the file.
+        k = key.strip()
+        if k in data:
+            return fmt(data[k], spec.strip())
+        node = data
+        for part in k.split("."):
+            node = node[part]
+        return fmt(node, spec.strip())
 
     name, filters, column, spec = (parts + ["", "", "", ""])[:4]
     frame = pd.read_csv(os.path.join(results, f"{name.strip()}.csv"))
@@ -89,7 +97,7 @@ def reflow(text: str, width: int = 95) -> str:
     for block in text.split("\n\n"):
         stripped = block.lstrip()
         if (not stripped or stripped[0] in "|#*-^\\" or stripped.startswith("(")
-                or stripped[:2].rstrip().isdigit()):
+                or re.match(r"\d+[.)]\s", stripped)):
             out.append(block)
             continue
         out.append(textwrap.fill(" ".join(block.split()), width=width))

@@ -1,0 +1,14 @@
+{
+  "full_random_balanced_acc": 0.8493654359508778,
+  "full_random_mcc": 0.7816460037442688,
+  "matched_random_balanced_acc": 0.8385073824369595,
+  "matched_random_mcc": 0.7644829676119453,
+  "component_disjoint_balanced_acc": 0.6655315225577348,
+  "component_disjoint_mcc": 0.4995302888122202,
+  "penalty_total_balanced_acc": 0.18383391339314292,
+  "penalty_from_training_size_balanced_acc": 0.01085805351391822,
+  "penalty_from_unseen_components_balanced_acc": 0.1729758598792247,
+  "penalty_total_mcc": 0.2821157149320486,
+  "penalty_from_training_size_mcc": 0.017163036132323506,
+  "penalty_from_unseen_components_mcc": 0.2649526787997251
+}

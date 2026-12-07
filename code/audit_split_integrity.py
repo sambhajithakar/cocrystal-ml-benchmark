@@ -1,4 +1,4 @@
-"""Independent audit checks on the evaluation splits (Project 8, 26 Oct 2026).
+"""Independent audit checks on the evaluation splits (26 Oct 2026).
 
 Written for the final audit, NOT part of the original analysis. It answers four
 questions about the splits the paper reports, using the same curated pair table:
