@@ -1,0 +1,6 @@
+protocol,folds,max_shared_molecules_in_any_fold,mean_shared_molecules,max_shared_unordered_pairs_in_any_fold
+random,5,961,925.8,0
+anchor_held_out,5,940,787.6,0
+one_unseen,5,840,738.0,0
+both_unseen,5,0,0.0,0
+size_held_out,5,727,578.6,0

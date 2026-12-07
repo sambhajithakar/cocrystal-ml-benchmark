@@ -1,0 +1,28 @@
+{
+  "unordered_pair_keys": 7757,
+  "keys_appearing_more_than_once": 0,
+  "keys_with_conflicting_labels": 0,
+  "reverse_order_note": "Pairs are keyed on the unordered set of the two canonical SMILES, so A-B and B-A collapse to one key before any duplicate or conflict test.",
+  "order_invariance_anchor_unchanged": 7757,
+  "order_invariance_total_pairs": 7757,
+  "anchor_tie_pairs": 471,
+  "components_that_are_water": 0,
+  "multi_fragment_components": 0,
+  "hydrate_solvate_note": "The CCGNet pair table lists two single-component molecules per record. Water as a component and multi-fragment component SMILES are counted above; both are the only way a hydrate or solvate could enter the table.",
+  "pairs_with_a_water_component": 0,
+  "distinct_molecules": 4342,
+  "distinct_anchors": 1253,
+  "anchor_rule": "For each pair, the anchor is whichever of its two components occurs more often in the whole table; ties go to the first column. There is no frequency threshold and no molecule is discarded, so every pair has exactly one anchor and the anchor set is a property of the table, not of a fold.",
+  "anchor_pairs_max": 270,
+  "anchor_pairs_median": 1.0,
+  "anchor_pairs_singleton_count": 670,
+  "share_of_pairs_in_top_10_anchors": 0.1835761247905118,
+  "constant_features_total": 5,
+  "constant_physics_features": [
+    "abs_delta_pka",
+    "delta_pka",
+    "delta_pka_grey_zone",
+    "delta_pka_known"
+  ],
+  "constant_feature_note": "The pair table carries no pKa values, so all four delta-pKa columns take one value for every pair and can carry no information. Reviewer 1 point 5 and reviewer 2 point 6 are correct."
+}

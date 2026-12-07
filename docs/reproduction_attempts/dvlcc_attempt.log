@@ -1,0 +1,102 @@
+================================================================
+DVL-CC reproduction attempt log
+Date: 2026-12-07T13:53:03Z
+Source: https://github.com/savior-22/DVL-CC (single commit 6b475e7 'Add files via upload')
+Reference: Yu et al. 2025, dual-view learning for co-crystal prediction
+================================================================
+
+--- 1. Contents of the published repository (git ls-files) ---
+.idea/.gitignore
+.idea/GMPNN-CS-master.iml
+.idea/inspectionProfiles/profiles_settings.xml
+.idea/misc.xml
+.idea/modules.xml
+co-crystal/.gitignore
+co-crystal/.idea/.gitignore
+co-crystal/.idea/.name
+co-crystal/.idea/GMPNN-CS-master.iml
+co-crystal/.idea/inspectionProfiles/profiles_settings.xml
+co-crystal/.idea/misc.xml
+co-crystal/.idea/modules.xml
+co-crystal/custom_loss.py
+co-crystal/custom_metrics.py
+co-crystal/data_preprocessing.py
+co-crystal/ddi_datasets.py
+co-crystal/draw.py
+co-crystal/layers.py
+co-crystal/models.py
+co-crystal/spect_conv.py
+co-crystal/train_on_fold.py
+
+NOTE: the repository contains 11 Python source files and PyCharm (.idea)
+configuration only. There is no data/ directory, no co-crystal data set,
+no requirements file, no README, no trained weights and no pretrained
+embedding file. The .idea module is named 'GMPNN-CS-master', indicating
+the code is derived from the GMPNN-CS drug-drug-interaction codebase.
+
+--- 2. Environment prepared ---
+/usr/local/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+python 3.13.18
+torch 2.15.0+cu132
+torch_geometric 2.8.1
+rdkit 2026.03.6
+torch_scatter OK
+data/Mol_Blocks.dir supplied from the CCGNet public release (60,175,463 bytes).
+
+--- 3. Import of data_preprocessing.py (verbatim) ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import data_preprocessing
+  File "/home/claude/dvlcc_run/data_preprocessing.py", line 17, in <module>
+    with open(filename1, 'rb') as f1:
+         ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\code\\smiles2vec\\drug_data_smi.pkl'
+
+--- 4. Lines 16-18 of data_preprocessing.py as published ---
+filename1 = f'D:\code\smiles2vec\drug_data_smi.pkl'
+with open(filename1, 'rb') as f1:
+    smile_data = pickle.load(f1)
+
+--- 5. Where that object is used ---
+291:    return features, new_edge_index, edge_feats, line_graph_edge_index, chemfeat , smiles , fp , smvec, smile_data[smiles].mean(axis = 0)
+221:        drug_data.xsmpretrain = torch.reshape(drug_data.xsmpretrain,[-1,256])
+227:        drug_data.xsmpretrain = self.mlp4(drug_data.xsmpretrain)
+229:        tempSeq = drug_data.xsmpretrain
+231:        torch.save(drug_data.xsmpretrain, 'Sequential_view.pt')
+243:        tx = dis11(drug_data.xsmpretrain)
+
+CONCLUSION (3)-(5): module-level execution reads an absolute Windows path,
+D:\\code\\smiles2vec\\drug_data_smi.pkl, which is not distributed with the
+repository. It supplies a 256-dimensional pretrained SMILES embedding per
+molecule (models.py reshapes it to [-1,256]) that forms the sequential view
+of the dual-view architecture. The model cannot be constructed without it,
+and the embedding cannot be regenerated because neither the pretraining
+corpus nor the pretraining script is published.
+
+--- 6. Command-line interface of the published entry points ---
+/home/claude/dvlcc_run/data_preprocessing.py:474:    parser.add_argument('-d', '--dataset', type=str, required=True, choices=['drugbank', 'twosides'], 
+/home/claude/dvlcc_run/train_on_fold.py:18:parser.add_argument('-d', '--dataset', type=str, required=True, choices=['drugbank', 'twosides'])
+        'drugbank': ('ID1', 'ID2', 'X1', 'X2', 'Y'),
+        'twosides': ('Drug1_ID', 'Drug2_ID', 'Drug1', 'Drug2', 'New Y'),
+    }
+
+    dataset_file_name_map = {
+        'drugbank': ('data/drugbank.tab', '\t'),
+        'twosides': ('data/twosides_ge_500.csv', ',')
+    }
+
+CONCLUSION (6): the published preprocessing and training scripts accept only
+the drug-drug-interaction data sets 'drugbank' and 'twosides'. No co-crystal
+data set entry, and no CVS1/CVS2/CVS3 split definition, is present in the
+released code; the cross-validation helper performs a plain StratifiedKFold.
+
+================================================================
+OVERALL: DVL-CC cannot be executed from its published artefacts.
+Blockers are (a) an undistributed pretrained embedding file referenced by an
+absolute local Windows path, and (b) absence of the co-crystal data set and
+of the component-disjoint split definitions in the released code.
+No substitute embedding was fabricated and no DVL-CC performance number was
+produced by us. The values quoted for DVL-CC in our manuscript are those
+reported by its authors, cited as such.
+================================================================

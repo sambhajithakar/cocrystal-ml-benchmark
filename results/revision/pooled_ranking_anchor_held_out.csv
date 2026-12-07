@@ -1,0 +1,2 @@
+protocol,base_rate,brier,roc_auc,precision_top1pct,enrichment_top1pct,enrichment_ceiling_top1pct,precision_top5pct,enrichment_top5pct,enrichment_ceiling_top5pct,precision_top10pct,enrichment_top10pct,enrichment_ceiling_top10pct,precision_top50pct,enrichment_top50pct,enrichment_ceiling_top50pct
+anchor_held_out,0.8655408018563878,0.06027725038763334,0.9183692951663516,1.0,1.155347036044087,1.155347036044087,0.9948453608247423,1.149391638951076,1.155347036044087,0.9974226804123711,1.1523693374975816,1.155347036044087,0.9829809179989686,1.135684090098004,1.155347036044087

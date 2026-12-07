@@ -1,0 +1,253 @@
+{
+  "n_pairs": 7757,
+  "n_folds": 5,
+  "order_invariance": {
+    "anchor_identical_after_column_swap": true,
+    "n_pairs_checked": 7757,
+    "note": "The anchor is defined by occurrence count over the whole table and not by column position, so swapping the two component columns leaves it unchanged."
+  },
+  "per_protocol": {
+    "random": {
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 6205,
+          "n_test": 1552,
+          "shared_molecules": 918,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 1019,
+          "test_pairs_one_component_seen": 443,
+          "test_pairs_neither_component_seen": 90
+        },
+        {
+          "fold": 2,
+          "n_train": 6205,
+          "n_test": 1552,
+          "shared_molecules": 912,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 1039,
+          "test_pairs_one_component_seen": 430,
+          "test_pairs_neither_component_seen": 83
+        },
+        {
+          "fold": 3,
+          "n_train": 6206,
+          "n_test": 1551,
+          "shared_molecules": 926,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 1033,
+          "test_pairs_one_component_seen": 441,
+          "test_pairs_neither_component_seen": 77
+        },
+        {
+          "fold": 4,
+          "n_train": 6206,
+          "n_test": 1551,
+          "shared_molecules": 912,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 1060,
+          "test_pairs_one_component_seen": 421,
+          "test_pairs_neither_component_seen": 70
+        },
+        {
+          "fold": 5,
+          "n_train": 6206,
+          "n_test": 1551,
+          "shared_molecules": 961,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 1022,
+          "test_pairs_one_component_seen": 460,
+          "test_pairs_neither_component_seen": 69
+        }
+      ],
+      "max_shared_molecules_over_folds": 961,
+      "max_shared_unordered_pairs_over_folds": 0,
+      "every_fold_has_zero_shared_pairs": true,
+      "every_fold_has_zero_shared_molecules": false,
+      "every_test_pair_has_neither_component_seen": false
+    },
+    "anchor_held_out": {
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 6482,
+          "n_test": 1275,
+          "shared_molecules": 709,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 816,
+          "test_pairs_one_component_seen": 330,
+          "test_pairs_neither_component_seen": 129
+        },
+        {
+          "fold": 2,
+          "n_train": 6214,
+          "n_test": 1543,
+          "shared_molecules": 775,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 965,
+          "test_pairs_one_component_seen": 448,
+          "test_pairs_neither_component_seen": 130
+        },
+        {
+          "fold": 3,
+          "n_train": 5708,
+          "n_test": 2049,
+          "shared_molecules": 940,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 983,
+          "test_pairs_one_component_seen": 710,
+          "test_pairs_neither_component_seen": 356
+        },
+        {
+          "fold": 4,
+          "n_train": 5994,
+          "n_test": 1763,
+          "shared_molecules": 892,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 1238,
+          "test_pairs_one_component_seen": 409,
+          "test_pairs_neither_component_seen": 116
+        },
+        {
+          "fold": 5,
+          "n_train": 6630,
+          "n_test": 1127,
+          "shared_molecules": 622,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 773,
+          "test_pairs_one_component_seen": 228,
+          "test_pairs_neither_component_seen": 126
+        }
+      ],
+      "max_shared_molecules_over_folds": 940,
+      "max_shared_unordered_pairs_over_folds": 0,
+      "every_fold_has_zero_shared_pairs": true,
+      "every_fold_has_zero_shared_molecules": false,
+      "every_test_pair_has_neither_component_seen": false
+    },
+    "one_unseen": {
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 5225,
+          "n_test": 2276,
+          "shared_molecules": 713,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 1856,
+          "test_pairs_neither_component_seen": 420
+        },
+        {
+          "fold": 2,
+          "n_train": 4683,
+          "n_test": 2684,
+          "shared_molecules": 768,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 2099,
+          "test_pairs_neither_component_seen": 585
+        },
+        {
+          "fold": 3,
+          "n_train": 5321,
+          "n_test": 2215,
+          "shared_molecules": 639,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 1750,
+          "test_pairs_neither_component_seen": 465
+        },
+        {
+          "fold": 4,
+          "n_train": 4442,
+          "n_test": 2877,
+          "shared_molecules": 840,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 2302,
+          "test_pairs_neither_component_seen": 575
+        },
+        {
+          "fold": 5,
+          "n_train": 5156,
+          "n_test": 2350,
+          "shared_molecules": 730,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 1992,
+          "test_pairs_neither_component_seen": 358
+        }
+      ],
+      "max_shared_molecules_over_folds": 840,
+      "max_shared_unordered_pairs_over_folds": 0,
+      "every_fold_has_zero_shared_pairs": true,
+      "every_fold_has_zero_shared_molecules": false,
+      "every_test_pair_has_neither_component_seen": false
+    },
+    "both_unseen": {
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 5225,
+          "n_test": 256,
+          "shared_molecules": 0,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 0,
+          "test_pairs_neither_component_seen": 256
+        },
+        {
+          "fold": 2,
+          "n_train": 4683,
+          "n_test": 390,
+          "shared_molecules": 0,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 0,
+          "test_pairs_neither_component_seen": 390
+        },
+        {
+          "fold": 3,
+          "n_train": 5321,
+          "n_test": 221,
+          "shared_molecules": 0,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 0,
+          "test_pairs_neither_component_seen": 221
+        },
+        {
+          "fold": 4,
+          "n_train": 4442,
+          "n_test": 438,
+          "shared_molecules": 0,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 0,
+          "test_pairs_neither_component_seen": 438
+        },
+        {
+          "fold": 5,
+          "n_train": 5156,
+          "n_test": 251,
+          "shared_molecules": 0,
+          "shared_unordered_pairs": 0,
+          "test_pairs_both_components_seen": 0,
+          "test_pairs_one_component_seen": 0,
+          "test_pairs_neither_component_seen": 251
+        }
+      ],
+      "max_shared_molecules_over_folds": 0,
+      "max_shared_unordered_pairs_over_folds": 0,
+      "every_fold_has_zero_shared_pairs": true,
+      "every_fold_has_zero_shared_molecules": true,
+      "every_test_pair_has_neither_component_seen": true
+    }
+  },
+  "summary": {
+    "component_disjoint_zero_molecular_overlap": true,
+    "component_disjoint_every_test_pair_fully_unseen": true,
+    "no_protocol_shares_an_unordered_pair_between_train_and_test": true,
+    "one_unseen_shares_molecules_by_construction": true
+  }
+}

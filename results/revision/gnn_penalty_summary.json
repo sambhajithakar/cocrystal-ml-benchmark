@@ -1,0 +1,38 @@
+{
+  "gnn_balanced_acc_random": 0.9185336703328486,
+  "gnn_balanced_acc_both_unseen": 0.851906808864477,
+  "gnn_penalty_balanced_acc": 0.0666268614683716,
+  "gnn_penalty_mcc": 0.14969040158591962,
+  "descriptor_families": {
+    "extra_trees": {
+      "penalty_balanced_acc": 0.17093436464713618,
+      "penalty_mcc": 0.25548432820956224,
+      "balanced_acc_both_unseen": 0.6881320319873041
+    },
+    "grad_boost": {
+      "penalty_balanced_acc": 0.17746878961396972,
+      "penalty_mcc": 0.27568270529493477,
+      "balanced_acc_both_unseen": 0.6999106884385086
+    },
+    "logistic": {
+      "penalty_balanced_acc": 0.031850505024996645,
+      "penalty_mcc": 0.05614359908135008,
+      "balanced_acc_both_unseen": 0.5897295463496725
+    },
+    "naive_bayes": {
+      "penalty_balanced_acc": 0.009523250664860261,
+      "penalty_mcc": 0.019795143005406496,
+      "balanced_acc_both_unseen": 0.6680906160155007
+    },
+    "random_forest": {
+      "penalty_balanced_acc": 0.1845789117176777,
+      "penalty_mcc": 0.27809403964254653,
+      "balanced_acc_both_unseen": 0.6643103556649261
+    }
+  },
+  "ensemble_penalty_balanced_acc_min": 0.17093436464713618,
+  "ensemble_penalty_balanced_acc_max": 0.1845789117176777,
+  "best_descriptor_balanced_acc_both_unseen": 0.6999106884385086,
+  "gnn_penalty_is_smaller_than_every_ensemble": true,
+  "gnn_beats_every_ensemble_under_component_disjoint": true
+}

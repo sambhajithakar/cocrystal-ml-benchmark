@@ -1,0 +1,24 @@
+{
+  "distinct_molecules": 4342,
+  "components_that_are_water": 0,
+  "components_that_are_a_common_solvent": 1,
+  "which_solvents_present": {
+    "ClC(Cl)Cl": 1
+  },
+  "multi_fragment_component_smiles": 0,
+  "components_with_three_or_fewer_heavy_atoms": 13,
+  "examples_of_very_small_components": [
+    "C",
+    "C#C",
+    "C=O",
+    "CC",
+    "CC=O",
+    "CCN",
+    "CNN",
+    "COC",
+    "ICI",
+    "N#CN"
+  ],
+  "what_this_establishes": "No component of any record is water, and no component SMILES contains more than one fragment, so no record is a hydrate written as a pair. A small number of components are common laboratory solvents, listed under which_solvents_present; those records are pairs in which a solvent molecule is one of the two co-formers, which is a chemically legitimate record and not a solvate written as a pair.",
+  "what_this_does_not_establish": "It does not establish that the crystal form behind a positive record is unsolvated. A hydrate or solvate of the same two components would appear in the source table with the same two component SMILES, because the table records the pair and not the stoichiometry or the lattice. Determining that would require the deposited structures, which are not part of the public pair table used here."
+}
