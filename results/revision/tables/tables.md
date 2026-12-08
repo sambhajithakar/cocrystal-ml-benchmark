@@ -420,7 +420,7 @@
 | Both components unseen | 5 | 0.852 | 0.612 | 0.922 |
 
 
-**Table R22.** Balanced accuracy under a random split over pairs and under the component-disjoint protocol, and the penalty between them, for every representation evaluated in this work. All rows use the same five partitions, so the penalties are paired. For the two neural rows the value is the mean over repeated weight initialisations, with the standard deviation over those runs where there is more than one; the partitions are identical across runs. A penalty is read together with the random-split score beside it: the two weakest rows lose little because they learn little
+**Table R22.** Balanced accuracy under a random split over pairs and under the component-disjoint protocol, and the penalty between them, for every representation evaluated in this work. All rows use the same five partitions, so the penalties are paired. For the two neural rows the value is the mean over repeated weight initializations, with the standard deviation over those runs where there is more than one; the partitions are identical across runs. A penalty is read together with the random-split score beside it: the two weakest rows lose little because they learn little
 
 | Model | Representation | Runs | Random | Component-disjoint | Penalty |
 |---|---|---|---|---|---|

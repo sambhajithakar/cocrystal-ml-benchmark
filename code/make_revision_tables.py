@@ -397,7 +397,7 @@ def table_representation_runs(res: str) -> tuple[str, str]:
 
     The point of the table is the last column. Every row is measured on the
     same partitions, so the penalties are paired, and the two neural rows carry
-    the spread over repeated weight initialisations so that a single lucky run
+    the spread over repeated weight initializations so that a single lucky run
     cannot carry the comparison.
     """
     with open(f"{res}/gnn_penalty_summary.json") as fh:
@@ -438,7 +438,7 @@ def table_representation_runs(res: str) -> tuple[str, str]:
             "component-disjoint protocol, and the penalty between them, for every "
             "representation evaluated in this work. All rows use the same five "
             "partitions, so the penalties are paired. For the two neural rows the "
-            "value is the mean over repeated weight initialisations, with the "
+            "value is the mean over repeated weight initializations, with the "
             "standard deviation over those runs where there is more than one; the "
             "partitions are identical across runs. A penalty is read together with the "
             "random-split score beside it: the two weakest rows lose little "
